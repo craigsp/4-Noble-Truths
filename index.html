@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+<title>NKT — The Four Noble Truths</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#07060a;
+  --surface:#100e18;
+  --border-soft:#1e1b30;
+  --gold:#c8a030;
+  --gold-light:#e8c860;
+  --gold-dim:#7a5e18;
+  --text:#f0e8d0;
+  --text-dim:#b0a070;
+  --text-faint:#6a5e40;
+  --green:#3a8055;
+  --green-soft:rgba(58,128,85,0.12);
+  --red-soft:rgba(160,40,40,0.10);
+  --rob:#4488cc;
+  --rob-soft:rgba(68,136,204,0.10);
+  --rob-border:rgba(68,136,204,0.30);
+  --radius:14px;
+  --radius-sm:8px;
+  --shadow:0 4px 32px rgba(0,0,0,0.5);
+}
+body{background:var(--bg);color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding-bottom:60px;}
+::-webkit-scrollbar{width:3px;}::-webkit-scrollbar-track{background:transparent;}::-webkit-scrollbar-thumb{background:rgba(200,160,48,0.2);border-radius:2px;}
+
+.header{width:100%;max-width:680px;padding:32px 20px 0;text-align:center;}
+.series-label{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;}
+.main-title{font-size:clamp(18px,4vw,26px);color:var(--gold-light);letter-spacing:.5px;margin-bottom:6px;font-weight:normal;}
+.subtitle{font-size:13px;color:var(--text-dim);font-style:italic;margin-bottom:6px;}
+.header-divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent);margin:16px auto 0;}
+
+.nav{width:100%;max-width:680px;display:flex;gap:6px;padding:20px 20px 0;justify-content:center;flex-wrap:wrap;}
+.nav-btn{background:var(--surface);border:1px solid var(--border-soft);color:var(--text-dim);padding:10px 20px;border-radius:30px;cursor:pointer;font-size:13px;font-family:Georgia,serif;transition:all .2s;white-space:nowrap;min-height:44px;display:flex;align-items:center;gap:6px;}
+.nav-btn:hover{border-color:var(--gold-dim);color:var(--text);}
+.nav-btn.active{background:linear-gradient(135deg,rgba(200,160,48,0.18),rgba(200,160,48,0.08));border-color:var(--gold);color:var(--gold-light);box-shadow:0 0 20px rgba(200,160,48,0.12);}
+
+.main{width:100%;max-width:680px;padding:20px 20px 0;}
+
+.truth-tabs{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-bottom:16px;}
+.truth-tab{background:var(--surface);border:1px solid var(--border-soft);color:var(--text-dim);padding:6px 8px;border-radius:10px;cursor:pointer;font-size:10px;font-family:Georgia,serif;min-width:60px;text-align:center;transition:all .2s;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.4;min-height:56px;justify-content:center;}
+.truth-tab:hover{border-color:var(--gold-dim);color:var(--text);}
+.truth-tab.active{background:linear-gradient(135deg,rgba(200,160,48,0.18),rgba(200,160,48,0.06));border-color:var(--gold);color:var(--gold-light);box-shadow:0 0 16px rgba(200,160,48,0.15);}
+.truth-tab-emoji{font-size:22px;line-height:1;}
+.truth-tab-num{font-size:9px;letter-spacing:.5px;}
+
+.card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.card-header{padding:28px 24px 22px;text-align:center;border-bottom:1px solid var(--border-soft);background:linear-gradient(180deg,rgba(200,160,48,0.04) 0%,transparent 100%);}
+.card-emoji{font-size:52px;line-height:1;margin-bottom:12px;}
+.card-num{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--text-dim);margin-bottom:6px;}
+.card-name{font-size:24px;color:var(--gold-light);letter-spacing:.5px;margin-bottom:4px;font-weight:normal;}
+.card-pali{font-size:13px;color:var(--text-dim);font-style:italic;margin-bottom:4px;}
+.card-tagline{font-size:14px;color:var(--text-dim);font-style:italic;line-height:1.6;}
+
+.tab-bar{display:flex;border-bottom:1px solid var(--border-soft);background:rgba(0,0,0,0.2);}
+.tab{flex:1;padding:13px 6px;background:none;border:none;border-bottom:2px solid transparent;color:var(--text-dim);cursor:pointer;font-size:13px;font-family:Georgia,serif;transition:all .18s;text-align:center;min-height:44px;}
+.tab:hover{color:var(--text);}
+.tab.active{color:var(--gold-light);border-bottom-color:var(--gold);}
+
+.panel-content{padding:24px;min-height:240px;}
+.def-text{font-size:15px;line-height:1.85;color:var(--text);margin-bottom:16px;}
+.def-text em{color:var(--gold-light);font-style:normal;}
+.def-text strong{color:var(--gold-light);font-weight:normal;}
+
+.section-head{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;margin-top:22px;}
+.section-head:first-child{margin-top:0;}
+
+.buddha-quote{background:rgba(200,160,48,0.06);border-left:4px solid var(--gold);padding:16px 20px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:18px 0;}
+.buddha-quote p{font-size:16px;line-height:2;color:var(--gold-light);font-style:italic;font-weight:normal;}
+.buddha-quote cite{display:block;margin-top:8px;font-size:12px;color:var(--text-dim);font-style:normal;}
+
+.geshe-quote{background:rgba(200,160,48,0.04);border-left:3px solid var(--gold-dim);padding:14px 18px;border-radius:0 var(--radius-sm) var(--radius-sm) 0;margin:18px 0;}
+.geshe-quote p{font-size:14px;line-height:1.85;color:var(--text);font-style:italic;}
+.geshe-quote cite{display:block;margin-top:8px;font-size:12px;color:var(--gold-light);font-style:normal;letter-spacing:.3px;}
+
+.types-list{list-style:none;display:flex;flex-direction:column;gap:8px;}
+.types-list li{font-size:14px;line-height:1.75;color:var(--text);padding:10px 14px 10px 28px;position:relative;background:rgba(255,255,255,0.02);border-radius:var(--radius-sm);border:1px solid var(--border-soft);}
+.types-list li::before{content:"◆";position:absolute;left:10px;top:12px;color:var(--gold-dim);font-size:8px;}
+.types-list li strong{color:var(--gold-light);font-weight:normal;}
+
+.antidote-block{background:var(--green-soft);border:1px solid rgba(58,128,85,0.25);border-radius:var(--radius-sm);padding:16px 18px;margin-top:16px;}
+.antidote-block p{font-size:14px;line-height:1.8;color:var(--text);}
+
+/* sequence arrow between truths */
+.sequence-bar{display:flex;align-items:center;justify-content:center;gap:8px;margin:20px 0;flex-wrap:wrap;}
+.seq-item{text-align:center;font-size:12px;color:var(--text-dim);padding:6px 10px;background:rgba(255,255,255,0.02);border:1px solid var(--border-soft);border-radius:var(--radius-sm);}
+.seq-item.active{border-color:var(--gold);color:var(--gold-light);}
+.seq-arrow{color:var(--gold-dim);font-size:16px;}
+
+.source-citation{margin-top:24px;padding:14px 16px;background:rgba(255,255,255,0.02);border:1px solid var(--border-soft);border-radius:var(--radius-sm);}
+.source-citation-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;}
+.source-book-tag{display:inline-block;background:rgba(200,160,48,0.08);border:1px solid rgba(200,160,48,0.2);color:var(--gold-light);font-size:11px;padding:2px 8px;border-radius:4px;margin:4px 3px 0 0;font-style:normal;}
+
+.footnotes{margin-top:16px;padding:14px 16px;background:rgba(0,0,0,0.2);border:1px solid var(--border-soft);border-radius:var(--radius-sm);}
+.footnotes-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.footnote-item{font-size:12px;line-height:1.75;color:var(--text-dim);margin-bottom:5px;display:flex;gap:8px;}
+.fn-num{color:var(--gold-light);flex-shrink:0;min-width:18px;}
+.fn-check{color:#4a9060;flex-shrink:0;}
+.fn-tbv{color:var(--rob);flex-shrink:0;}
+.fn-draft{font-size:12px;color:var(--text-dim);margin-top:8px;padding-top:8px;border-top:1px solid var(--border-soft);font-style:italic;}
+sup.fn{font-size:10px;color:var(--gold-light);cursor:default;margin-left:1px;}
+
+.rob-flag{margin-top:16px;padding:12px 16px;background:var(--rob-soft);border:1px solid var(--rob-border);border-radius:var(--radius-sm);}
+.rob-flag-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--rob);margin-bottom:6px;}
+.rob-flag-text{font-size:13px;color:var(--text-dim);line-height:1.7;}
+
+/* Memory */
+.memory-intro{font-size:14px;color:var(--text-dim);line-height:1.8;margin-bottom:22px;padding:18px 20px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);text-align:center;}
+.memory-label{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.mnemonic-sentence{font-size:20px;color:var(--gold-light);font-style:italic;margin:14px 0 6px;line-height:1.5;}
+.mnemonic-note{font-size:13px;color:var(--text-dim);}
+.memory-grid{display:flex;flex-direction:column;gap:10px;}
+.memory-row{display:flex;align-items:flex-start;gap:14px;padding:16px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);transition:border-color .2s;}
+.memory-row:hover{border-color:var(--gold-dim);}
+.mem-num{font-size:28px;font-weight:bold;color:var(--gold);width:32px;text-align:center;flex-shrink:0;margin-top:2px;}
+.mem-body{flex:1;}
+.mem-line1{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:5px;}
+.mem-word{font-size:16px;font-weight:bold;color:var(--gold);}
+.mem-arrow{color:var(--text-dim);font-size:14px;}
+.mem-name{font-size:15px;color:var(--gold-light);}
+.mem-pali{font-size:12px;color:var(--text-dim);font-style:italic;}
+.mem-instruction{font-size:13px;color:var(--gold-light);font-style:italic;margin-bottom:4px;}
+.mem-desc{font-size:14px;color:var(--text-dim);font-style:italic;line-height:1.65;}
+.mem-tagline{font-size:14px;color:var(--text);margin-top:6px;font-style:italic;}
+.mem-emoji-wrap{font-size:28px;flex-shrink:0;margin-top:2px;}
+
+/* Quiz */
+.quiz-meta{display:flex;justify-content:space-between;margin-bottom:12px;align-items:center;}
+.quiz-q-num{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);}
+.quiz-score-display{font-size:13px;color:var(--text-dim);}
+.quiz-score-display span{color:var(--gold-light);}
+.quiz-prompt{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);padding:24px;margin-bottom:18px;}
+.quiz-q-label{font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);margin-bottom:12px;font-weight:bold;}
+.quiz-q-text{font-size:15px;line-height:1.85;color:var(--text);}
+.quiz-choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.quiz-choice{background:var(--surface);border:1px solid var(--border-soft);border-radius:10px;padding:14px 14px;cursor:pointer;font-size:14px;color:var(--text-dim);font-family:Georgia,serif;text-align:left;transition:all .18s;display:flex;align-items:center;gap:10px;min-height:54px;}
+.quiz-choice:hover:not(:disabled){border-color:var(--gold-dim);color:var(--text);background:rgba(200,160,48,0.05);}
+.quiz-choice.correct{border-color:var(--green);background:var(--green-soft);color:var(--text);}
+.quiz-choice.wrong{border-color:#902020;background:var(--red-soft);color:var(--text-dim);}
+.quiz-choice:disabled{cursor:default;}
+.quiz-feedback{margin-top:14px;padding:14px 18px;border-radius:var(--radius-sm);font-size:14px;line-height:1.75;}
+.quiz-feedback.correct{background:var(--green-soft);border:1px solid rgba(58,128,85,0.3);color:var(--text);}
+.quiz-feedback.wrong{background:var(--red-soft);border:1px solid rgba(144,32,32,0.3);color:var(--text-dim);}
+.quiz-next-btn{margin-top:14px;background:rgba(200,160,48,0.1);border:1px solid var(--gold-dim);color:var(--gold-light);padding:13px 24px;border-radius:8px;cursor:pointer;font-size:14px;font-family:Georgia,serif;width:100%;min-height:48px;transition:all .18s;}
+.quiz-next-btn:hover{background:rgba(200,160,48,0.18);border-color:var(--gold);}
+.quiz-score{text-align:center;padding:36px 20px;}
+.score-medal{font-size:56px;margin-bottom:12px;}
+.score-fraction{font-size:36px;color:var(--gold-light);margin-bottom:4px;}
+.score-pct{font-size:14px;color:var(--text-dim);margin-bottom:24px;}
+.score-msg{font-size:14px;line-height:1.8;color:var(--text);font-style:italic;margin-bottom:24px;padding:18px 20px;background:var(--surface);border-radius:var(--radius);border:1px solid var(--border-soft);}
+.restart-btn{background:rgba(200,160,48,0.1);border:1px solid var(--gold-dim);color:var(--gold-light);padding:13px 32px;border-radius:8px;cursor:pointer;font-size:14px;font-family:Georgia,serif;min-height:48px;}
+
+.sources-intro{font-size:14px;line-height:1.8;color:var(--text-dim);margin-bottom:20px;padding:18px 20px;background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);}
+.source-card{background:var(--surface);border:1px solid var(--border-soft);border-radius:var(--radius);padding:20px;margin-bottom:12px;transition:border-color .2s;}
+.source-card:hover{border-color:var(--gold-dim);}
+.source-book{font-size:16px;color:var(--gold-light);margin-bottom:5px;font-weight:normal;}
+.source-role{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-dim);margin-bottom:8px;}
+.source-desc{font-size:14px;line-height:1.75;color:var(--text-dim);}
+
+@media(max-width:520px){
+  .card-header{padding:20px 16px 16px;}.panel-content{padding:18px 16px;}
+  .memory-row{padding:12px 12px;}.truth-tab{min-width:54px;font-size:9px;padding:5px 5px;}
+  .truth-tab-emoji{font-size:18px;}.tab{font-size:12px;padding:12px 4px;}
+  .quiz-prompt{padding:18px 16px;}.main-title{font-size:20px;}
+  .quiz-choices{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="series-label">The New Kadampa Tradition · Tools For Memorization</div>
+  <div class="main-title">The Four Noble Truths</div>
+  <div class="subtitle">Based on the teachings of Venerable Geshe Kelsang Gyatso Rinpoche</div>
+  <div class="header-divider"></div>
+</div>
+
+<div class="nav" id="nav"></div>
+<div class="main" id="main"></div>
+
+<script>
+// ══════════════════════════════════════════════════════════════════
+// DATA — cross-referenced from NKT texts
+// Primary: Joyful Path of Good Fortune pp. 326–332
+//          How to Solve Our Human Problems
+// Secondary: Introduction to Buddhism · Mirror of Dharma
+//            Modern Buddhism · How to Transform Your Life
+// ══════════════════════════════════════════════════════════════════
+
+var TRUTHS = [
+
+// ── TRUE SUFFERINGS ─────────────────────────────────────────────
+{
+  id:'sufferings',
+  n:1,
+  name:'True Sufferings',
+  pali:'Dukkha Sacca (Dön gyi sdug bsngal)',
+  emoji:'🌊',
+  tagline:'Know them — samsara itself is the nature of suffering',
+  mnemonicWord:'Know',
+  mnemonicDesc:'Know sufferings — all uncontrolled rebirth is the nature of suffering',
+  instruction:'You should <strong>know</strong> sufferings.',
+
+  definition:'True sufferings are all uncontrolled rebirths within samsara and the environments in which those rebirths occur. They are called "true" sufferings because they are seen to be true — genuinely of the nature of suffering — by Superior beings, or Noble Ones. For ordinary beings, it is not easy to recognize them as such.<sup class="fn">[1]</sup>\n\nThere are two types: <strong>internal true sufferings</strong> — the body and mind of any being within samsara; and <strong>external true sufferings</strong> — the various environments and enjoyments of beings in samsara. Although not all are painful experiences in the ordinary sense, they are all the nature of suffering because they are the basis upon which all suffering arises.<sup class="fn">[1]</sup>',
+
+  teaching:'Geshe-la teaches that when Buddha says "You should know sufferings," he means we should know the sufferings of our <strong>future lives</strong> — not just the obvious pains of this one. Through knowing them we develop a strong wish to liberate ourselves permanently.\n\nIn <em>How to Solve Our Human Problems</em>, Geshe-la explains: the problems of this life are very short — if we die tomorrow, they end tomorrow. But since the problems and sufferings of future lives are endless, preparing for freedom from those sufferings is vastly more important. Yet we behave as though only this life\'s comfort matters.\n\nGeshe-la cites the Great Yogi Milarepa who once said to a hunter: <em>"Your body is human but your mind is that of an animal."</em> Those concerned only with this life\'s happiness and suffering — with no thought for future lives — are no different from animals in terms of their motivation, however refined their outer circumstances.<sup class="fn">[2]</sup>\n\nAsanga says in <em>Compendium of Abhidharma</em>: "What are true sufferings? You should know that they are the rebirths of sentient beings and the places in which they are born."<sup class="fn">[1]</sup>',
+
+  gesheQuote:'"Through knowing true sufferings we should develop a strong wish to eliminate them; to eliminate them we must strive to abandon their main cause, true origins; and to abandon true origins we must attain true cessations by meditating on true paths."',
+  gesheQuoteSource:'Joyful Path of Good Fortune, p. 326',
+
+  types:[
+    '<strong>Internal true sufferings</strong> — the contaminated body and mind of any being within samsara, including our present body and mind; all worldly pleasures and pains',
+    '<strong>External true sufferings</strong> — the environments and enjoyments of samsaric beings; the entire world system in which uncontrolled beings are born',
+    '<strong>Effects of non-virtuous actions</strong> — the aggregates of hell beings, hungry spirits, and animals; painful feelings; hostile environments',
+    '<strong>Effects of virtuous but contaminated actions</strong> — the aggregates of humans, demi-gods, and gods; contaminated happiness; the apparently pleasant realms of samsara'
+  ],
+
+  practice:'We contemplate: this body and mind I call "me" — this very experience of being alive in samsara — is itself a true suffering. Not because it is painful right now, but because it is the basis upon which all pain arises. It is contaminated. This recognition is not pessimism; it is the beginning of renunciation — the firm decision to seek something better. Without recognizing the truth of suffering, there is no motivation to pursue the path.',
+
+  antidote:'Ignorance — the failure to recognize the contaminated nature of our present existence. We naturally assume our ordinary pleasures are genuine happiness. Geshe-la teaches that meditating on true sufferings directly generates renunciation: the sincere wish to be permanently free from this cycle.',
+
+  teaching_sources:['Joyful Path of Good Fortune pp. 326–328','How to Solve Our Human Problems','Introduction to Buddhism','Mirror of Dharma'],
+  footnotes:[
+    {num:1, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, p. 326–328 ✓ — definitions, two types, Asanga citation'},
+    {num:2, status:'tbv', text:'<em>How to Solve Our Human Problems</em> — Milarepa quote and future-lives teaching — §513 (epub loc.; print page TBV†)'},
+  ],
+  robFlag:'(1) Emoji 🌊 — Geshe-la uses samsara as a "wheel" (the Wheel of Life) and as an "ocean" of suffering. The ocean/wave is the most commonly used traditional image. Joyful Path p. 420 confirms: "samsara is likened to a wheel." Please confirm best icon. (2) Milarepa quote ("Your body is human but your mind is that of an animal") — please verify exact wording in the print edition of How to Solve Our Human Problems. (3) Asanga citation from Compendium of Abhidharma — please verify this is quoted exactly as it appears in Joyful Path p. 327.',
+
+  quizPrompt:'This is the first of the four noble truths — the one Buddha says we should "know." It encompasses all uncontrolled rebirths within samsara and the environments in which they occur. Geshe-la teaches that Buddha\'s instruction to know these refers specifically to the sufferings of our future lives, not just this one. Asanga defines them as "the rebirths of sentient beings and the places in which they are born." Recognizing them is the direct cause of renunciation. This truth has two types: internal and external.'
+},
+
+// ── TRUE ORIGINS ────────────────────────────────────────────────
+{
+  id:'origins',
+  n:2,
+  name:'True Origins',
+  pali:'Samudaya Sacca (Dön gyi kun \'byung)',
+  emoji:'🌱',
+  tagline:'Abandon them — delusions and contaminated actions are the cause',
+  mnemonicWord:'Abandon',
+  mnemonicDesc:'Abandon origins — delusions and actions motivated by delusions are the root cause of all suffering',
+  instruction:'You should <strong>abandon</strong> origins.',
+
+  definition:'True origins are all powerful delusions and all contaminated actions — whether virtuous or non-virtuous — that are motivated by strong delusions. They are the origin, or source, of all true sufferings.<sup class="fn">[1]</sup>\n\nThey are called "true" origins because they are genuinely the cause of samsaric rebirth as recognized by Superior beings. The principal true origins are the <strong>delusions</strong> — above all, self-grasping ignorance — and the <strong>contaminated actions</strong> (karma) they motivate.',
+
+  teaching:'Geshe-la explains in <em>How to Solve Our Human Problems</em>: "Origins refers mainly to our delusions of attachment, anger and self-grasping ignorance. Normally we have a sincere wish to avoid suffering permanently, but we never think to abandon our delusions. However, without controlling and abandoning our delusions, it is impossible to attain permanent liberation from suffering."\n\nThe mechanism is precise: <strong>ignorance</strong> misapprehends the nature of the self and phenomena; from this arise <strong>attachment</strong> and <strong>anger</strong>; these motivate <strong>contaminated actions</strong> (karma); karma leaves <strong>seeds</strong> on the mental continuum; when conditions ripen, these seeds produce future <strong>samsaric rebirths</strong>. This is the cycle of dependent origination — the twelve links that bind us within samsara.\n\nGeshe-la emphasizes: all our delusions, from the most subtle self-grasping to the most obvious anger, are true origins. They are not intrinsic to our mind — they are adventitious, like clouds covering the sky. They can therefore be permanently removed.<sup class="fn">[2]</sup>',
+
+  gesheQuote:'"Origins refers mainly to our delusions of attachment, anger and self-grasping ignorance. Normally we have a sincere wish to avoid suffering permanently, but we never think to abandon our delusions. However, without controlling and abandoning our delusions, it is impossible to attain permanent liberation from suffering."',
+  gesheQuoteSource:'How to Solve Our Human Problems',
+
+  types:[
+    '<strong>Delusions</strong> — the six root delusions (attachment, anger, ignorance, pride, doubt, wrong view) and the twenty secondary delusions that arise from them; the primary true origins',
+    '<strong>Contaminated virtuous actions</strong> — virtuous throwing actions motivated by subtle self-grasping; produce rebirth as humans, demi-gods, and gods — apparently pleasant but still samsaric',
+    '<strong>Contaminated non-virtuous actions</strong> — non-virtuous throwing actions motivated by gross delusions; produce rebirth as hell beings, hungry spirits, and animals',
+    '<strong>Self-grasping ignorance</strong> — the fundamental delusion underlying all others; the root of the entire cycle of samsaric rebirth'
+  ],
+
+  practice:'We observe: every time I act from attachment, anger, or ignorance, I am planting a seed for future suffering. Every moment of self-grasping is a true origin in action. The practice is first to recognize them — not to condemn ourselves, but to see clearly. Then to apply opponents: patience against anger, non-attachment against craving, wisdom against ignorance. Abandoning even one delusion partially reduces the scope of future suffering.',
+
+  antidote:'The failure to recognize our delusions as the cause of our suffering — instead blaming external circumstances, other people, or bad luck. Geshe-la teaches: all our problems come from our own mind. This is not a burden but a liberation: if the cause is in our mind, so is the solution.',
+
+  teaching_sources:['Joyful Path of Good Fortune p. 326–328','How to Solve Our Human Problems','Introduction to Buddhism','How to Understand the Mind'],
+  footnotes:[
+    {num:1, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, p. 328 ✓ — definition of true origins'},
+    {num:2, status:'tbv', text:'<em>How to Solve Our Human Problems</em> — "Origins refers mainly to delusions" — §604 (epub loc.; print page TBV†)'},
+  ],
+  robFlag:'(1) Emoji 🌱 — a seed growing into a plant represents karma: contaminated actions plant seeds that grow into future suffering. Interpretive but logically connected to the teaching on karmic seeds. Please confirm or suggest alternative. (2) Twelve links of dependent origination — the tool references them but does not detail them. Should we add a brief list of the twelve? Rob please advise on appropriate level of depth for this tool. (3) Quote from How to Solve — please supply print page number.',
+
+  quizPrompt:'This is the second noble truth — the one Buddha says we should "abandon." It consists of the delusions and contaminated actions that are the cause and origin of all samsaric suffering. Geshe-la identifies the principal examples as attachment, anger, and self-grasping ignorance. He emphasizes that we normally wish to escape suffering but never think to abandon the delusions that cause it — which is why liberation remains out of reach. This truth is the basis for understanding the twelve links of dependent origination.'
+},
+
+// ── TRUE CESSATIONS ─────────────────────────────────────────────
+{
+  id:'cessations',
+  n:3,
+  name:'True Cessations',
+  pali:'Nirodha Sacca (Dön gyi \'gog pa)',
+  emoji:'🌅',
+  tagline:'Attain them — the permanent freedom from delusions and suffering',
+  mnemonicWord:'Attain',
+  mnemonicDesc:'Attain cessations — permanent liberation from delusions and suffering; actual Dharma Jewels',
+  instruction:'You should <strong>attain</strong> cessations.',
+
+  definition:'A true cessation is the ultimate nature of a mind that has attained the final, permanent cessation of any delusion or fault through the power of a true path.<sup class="fn">[1]</sup>\n\nTrue cessations are <strong>actual Dharma Jewels</strong> — the supreme objects of refuge — because they are the living experience of liberation within the mental continuum of a Superior being. Liberation itself is a true cessation: the permanent cessation of all delusions and sufferings.',
+
+  teaching:'Geshe-la teaches that before we realize emptiness directly and become a Superior being, we can experience various temporary cessations — cessation of the suffering of anger through patience, cessation of attachment through meditating on impermanence, cessation of negative karma through purification. These are real and valuable, but they are not actual true cessations. <strong>Only Superior beings</strong> — those who have realized emptiness directly — attain actual true cessations.<sup class="fn">[1]</sup>\n\nTrue cessations arise in stages. When a Mahayana practitioner develops spontaneous bodhichitta, they enter the path of accumulation. Through sustained meditation on emptiness they eventually attain superior seeing, then the path of seeing, where the first actual true cessation occurs. Through the path of meditation, each level of innate delusion is progressively abandoned. When all innate delusions are completely abandoned, the practitioner attains the eighth Bodhisattva ground. When all imprints of delusion are removed, full enlightenment — the ultimate true cessation — is attained.<sup class="fn">[1]</sup>\n\nGeshe-la states: <em>"If we attain even the least of these we will become free from many faults and sufferings. Therefore, true cessations are actual Dharma Jewels and holy objects of refuge."</em>',
+
+  gesheQuote:'"Liberation, or nirvana, is a final cessation of samsaric rebirth that has been attained by meditating on true paths. This is our main object of attainment."',
+  gesheQuoteSource:'Joyful Path of Good Fortune, p. 373',
+
+  types:[
+    '<strong>Temporary cessations</strong> — relief from particular sufferings gained before becoming a Superior being; genuine but not permanent or complete',
+    '<strong>Actual true cessations</strong> — permanent cessations attained only by Superior beings who have realized emptiness directly through the power of true paths',
+    '<strong>Liberation (nirvana)</strong> — the final cessation of all samsaric rebirth; attained by the Hinayana practitioner upon eradicating all delusion-obstructions',
+    '<strong>Full enlightenment</strong> — the ultimate true cessation; attained when both delusion-obstructions and obstructions to omniscience are completely abandoned'
+  ],
+
+  practice:'True cessation is not a blank state of nothing — it is the ultimate nature of a purified mind. We can begin to approach it right now by achieving even small, temporary cessations: a moment free from anger, a day free from attachment to a particular object. Each genuine cessation, however small, is a taste of the freedom that full liberation represents. This gives us confidence that the path works and that liberation is genuinely possible.',
+
+  antidote:'Doubt about the possibility of liberation — the sense that our delusions are too deeply ingrained to ever be removed, or that nirvana is merely a concept rather than a genuine attainment. Geshe-la teaches that delusions are not intrinsic to the mind — they are adventitious, like clouds before the sun. Their very nature is that they can be removed.',
+
+  teaching_sources:['Joyful Path of Good Fortune pp. 329–331, 373','Introduction to Buddhism','How to Solve Our Human Problems'],
+  footnotes:[
+    {num:1, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, pp. 329–331 ✓ — full explanation of true cessations, stages, and Dharma Jewels'},
+    {num:2, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, p. 373 ✓ — liberation/nirvana definition'},
+  ],
+  robFlag:'(1) Emoji 🌅 — sunrise after darkness suggesting liberation; the clearing of clouds before the pure sky. Interpretive. Geshe-la uses the sky/cloud metaphor for the nature of mind. Please confirm or suggest alternative. (2) "Only Superior beings attain actual true cessations" — please confirm this is stated clearly in the print edition at pp. 329–330. (3) Sequence from path of accumulation through the ten grounds — the tool summarizes this; please advise whether this level of detail is appropriate.',
+
+  quizPrompt:'This is the third noble truth — the one Buddha says we should "attain." A true cessation is the ultimate nature of a mind that has permanently abandoned any delusion or fault through the power of a true path. Geshe-la calls them actual Dharma Jewels and the supreme objects of refuge. He teaches that ordinary beings can achieve temporary cessations, but only Superior beings who have directly realized emptiness attain actual true cessations. Liberation — the complete cessation of all samsaric rebirth — is the ultimate example of this truth.'
+},
+
+// ── TRUE PATHS ──────────────────────────────────────────────────
+{
+  id:'paths',
+  n:4,
+  name:'True Paths',
+  pali:'Magga Sacca (Dön gyi lam)',
+  emoji:'🏔️',
+  tagline:'Meditate on them — the spiritual paths of Superior beings that lead to cessation',
+  mnemonicWord:'Meditate',
+  mnemonicDesc:'Meditate on paths — the three higher trainings that lead directly to liberation',
+  instruction:'You should <strong>meditate</strong> on paths.',
+
+  definition:'A true path is any spiritual path of a Superior being that is a method for attaining any true cessation.<sup class="fn">[1]</sup>\n\nTrue paths are the actual means by which true cessations are achieved. Without first attaining true paths there is no way to attain true cessations. Just as a prisoner who has no wish to become free will never apply the means for escape, so without the sincere wish for liberation we will not generate the effort needed to meditate on true paths.',
+
+  teaching:'All true paths are included within the <strong>three higher trainings</strong>: training in higher moral discipline, training in higher concentration, and training in higher wisdom. These three are the essential structure of the path to liberation.<sup class="fn">[2]</sup>\n\nGeshe-la explains the logic of the four truths\' sequence: Buddha taught true sufferings first because we must first recognize that samsara has the nature of suffering and develop the firm decision to seek release. Only then will we generate the effort to apply the actual methods for liberation. True origins are taught second because we must understand the cause before applying the cure. True cessations are taught third to show that liberation is genuinely possible. True paths are taught fourth as the actual method.\n\nAll objects to be abandoned are included within true sufferings and true origins. All objects to be attained are included within true cessations and true paths. <strong>True origins are the causes of true sufferings; true paths are the methods for attaining true cessations.</strong><sup class="fn">[1]</sup>\n\nGeshe-la adds: "Directly or indirectly, all Dharma practices are included within the practice of the four noble truths."<sup class="fn">[3]</sup>',
+
+  gesheQuote:'"Without first attaining true paths there is no way to attain true cessations. Just as there are many kinds of true cessation, so there are many kinds of true path, because each true cessation has a true path that leads to it."',
+  gesheQuoteSource:'Joyful Path of Good Fortune, p. 331',
+
+  types:[
+    '<strong>Training in higher moral discipline</strong> — the Pratimoksha vows, Bodhisattva vows, or Tantric vows; the foundation that prevents gross distractions and negative actions',
+    '<strong>Training in higher concentration</strong> — the development of tranquil abiding; the stable, single-pointed mind that makes penetrating insight possible',
+    '<strong>Training in higher wisdom</strong> — the direct realization of emptiness; the ultimate true path that eradicates ignorance and leads directly to true cessation',
+    '<strong>Noble Eightfold Path</strong> — right view, right intention, right speech, right action, right livelihood, right effort, right mindfulness, right concentration; the classical presentation of the path to liberation'
+  ],
+
+  practice:'We can begin practising true paths right now — not by waiting until we become Superior beings, but by training in moral discipline (keeping our vows and avoiding non-virtue), concentration (daily meditation), and wisdom (studying and meditating on emptiness). Each day of genuine practice is a step on the true path. The three higher trainings are not three separate practices — they support and deepen each other at every stage.',
+
+  antidote:'Laziness, discouragement, and the belief that liberation is too far away or too difficult to pursue. Geshe-la teaches that all Dharma practice — directly or indirectly — is practice of the four noble truths. Beginning with the smallest act of virtue, we are already on the path.',
+
+  teaching_sources:['Joyful Path of Good Fortune pp. 331–332','How to Solve Our Human Problems','Introduction to Buddhism','How to Transform Your Life'],
+  footnotes:[
+    {num:1, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, pp. 331–332 ✓ — definition, prisoner metaphor, all-inclusive structure'},
+    {num:2, status:'confirmed', text:'<em>Joyful Path of Good Fortune</em>, p. 11 ✓ — three higher trainings as the structure of all paths'},
+    {num:3, status:'tbv', text:'<em>Introduction to Buddhism</em> — "all Dharma practices are included within the practice of the four noble truths" — epub confirmed; print page TBV†'},
+  ],
+  robFlag:'(1) Emoji 🏔️ — the mountain as the destination; the path as the approach. Geshe-la uses the mountain metaphor for patience (Step 6 of Eight Steps). Consider whether a different icon better represents "path" specifically — perhaps 🛤️ or ☸️. (2) Noble Eightfold Path — listed as a type but not detailed. Should we add the eight factors? Rob please advise. (3) Prisoner metaphor — please confirm exact wording in print edition of Joyful Path p. 332.',
+
+  quizPrompt:'This is the fourth noble truth — the one Buddha says we should "meditate on." A true path is any spiritual path of a Superior being that serves as the method for attaining a true cessation. Geshe-la uses a prisoner metaphor to explain why true sufferings must be taught first: without the wish to be free, no one applies the means of escape. All true paths are included within the three higher trainings: moral discipline, concentration, and wisdom. He states that all Dharma practices are directly or indirectly included within the practice of the four noble truths.'
+}
+
+];
+
+// ── MNEMONIC ────────────────────────────────────────────────────
+var MNEMONIC_WORDS = ['Know','Abandon','Attain','Meditate'];
+var MNEMONIC = 'Know · Abandon · Attain · Meditate';
+var MNEMONIC_NOTE = 'Buddha\'s four instructions — one for each Noble Truth in canonical order';
+var BUDDHA_INSTRUCTION = 'You should know sufferings. You should abandon origins. You should attain cessations. You should meditate on paths.';
+var BUDDHA_SOURCE = 'Sutra of the First Wheel of Dharma — cited in Joyful Path of Good Fortune, p. 326';
+
+// ── STATE ────────────────────────────────────────────────────────
+var mode='study', cardIdx=0, studyTab='teaching';
+var quizPool=[], quizIdx=0, quizAnswered=false;
+var quizSelected=null, quizScore=0, quizDone=false;
+
+function shuffle(a){var b=a.slice();for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t;}return b;}
+function setMode(m){mode=m;if(m==='quiz')initQuiz();render();}
+function jumpTo(i){cardIdx=i;studyTab='teaching';render();}
+function setStudyTab(t){studyTab=t;render();}
+
+function initQuiz(){quizPool=shuffle(TRUTHS.slice());quizIdx=0;quizScore=0;quizAnswered=false;quizSelected=null;quizDone=false;}
+function handleAnswer(sid){if(quizAnswered)return;quizAnswered=true;quizSelected=sid;if(sid===quizPool[quizIdx].id)quizScore++;render();}
+function nextQuestion(){quizIdx++;if(quizIdx>=TRUTHS.length){quizDone=true;render();return;}quizAnswered=false;quizSelected=null;render();}
+
+function renderNav(){
+  var modes=[['study','📖','Study'],['memory','💡','Memory'],['quiz','🎯','Quiz'],['sources','📚','Texts']];
+  var h='';modes.forEach(function(m){h+='<button class="nav-btn'+(mode===m[0]?' active':'')+'" onclick="setMode(\''+m[0]+'\')">'+m[1]+' '+m[2]+'</button>';});
+  document.getElementById('nav').innerHTML=h;
+}
+
+function renderTruthTabs(){
+  var h='<div class="truth-tabs">';
+  TRUTHS.forEach(function(t,i){
+    h+='<button class="truth-tab'+(i===cardIdx?' active':'')+'" onclick="jumpTo('+i+')">';
+    h+='<span class="truth-tab-emoji">'+t.emoji+'</span>';
+    h+='<span class="truth-tab-num">'+t.n+'. '+t.name.replace('True ','')+'</span></button>';
+  });
+  return h+'</div>';
+}
+
+function renderFootnotes(t){
+  if(!t.footnotes||!t.footnotes.length) return '';
+  var items=t.footnotes.map(function(fn){
+    var icon=fn.status==='confirmed'?'<span class="fn-check">✓</span>':'<span class="fn-tbv">†</span>';
+    return '<div class="footnote-item"><span class="fn-num">['+fn.num+']</span>'+icon+'<span>'+fn.text+'</span></div>';
+  }).join('');
+  return '<div class="footnotes"><div class="footnotes-label">Citations</div>'+items+
+    '<div class="fn-draft">† Requires verification against print edition. Working draft for scholarly review — page numbers marked TBV to be supplied by Rob or NKT editors.</div></div>';
+}
+
+function renderRobFlag(t){
+  return '<div class="rob-flag"><div class="rob-flag-label">🏷️ Rob — For Your Review</div><div class="rob-flag-text">'+t.robFlag+'</div></div>';
+}
+
+function renderSequenceBar(activeN){
+  var items=TRUTHS.map(function(t){
+    return '<div class="seq-item'+(t.n===activeN?' active':'')+'">'+t.n+'. '+t.name.replace('True ','')+'</div>';
+  });
+  var withArrows=[];
+  items.forEach(function(item,i){withArrows.push(item);if(i<items.length-1)withArrows.push('<span class="seq-arrow">→</span>');});
+  return '<div class="sequence-bar">'+withArrows.join('')+'</div>';
+}
+
+function renderStudy(){
+  var t=TRUTHS[cardIdx];
+  var tabs=[['teaching','Teaching'],['types','Types'],['practice','In Practice'],['antidote','Antidote']];
+  var tabBar='<div class="tab-bar">'+tabs.map(function(tab){
+    return '<button class="tab'+(studyTab===tab[0]?' active':'')+'" onclick="setStudyTab(\''+tab[0]+'\')">'+tab[1]+'</button>';
+  }).join('')+'</div>';
+
+  var panel='';
+
+  if(studyTab==='teaching'){
+    var paras=t.teaching.split('\n\n').map(function(p){return '<p class="def-text">'+p.replace(/\n/g,' ')+'</p>';}).join('');
+    panel='<div class="buddha-quote">'+
+        '<p>'+BUDDHA_INSTRUCTION+'</p>'+
+        '<cite>— Buddha Shakyamuni · '+BUDDHA_SOURCE+'</cite>'+
+      '</div>'+
+      '<p class="section-head">Definition</p>'+
+      '<p class="def-text">'+t.definition+'</p>'+
+      '<p class="section-head">Teaching</p>'+
+      paras+
+      '<div class="geshe-quote"><p>'+t.gesheQuote+'</p>'+
+        '<cite>— Venerable Geshe Kelsang Gyatso Rinpoche · '+t.gesheQuoteSource+'</cite>'+
+      '</div>'+
+      renderFootnotes(t)+renderRobFlag(t);
+
+  } else if(studyTab==='types'){
+    var typeItems=t.types.map(function(item){return '<li>'+item+'</li>';}).join('');
+    var tags=t.teaching_sources.map(function(s){return '<span class="source-book-tag">'+s+'</span>';}).join('');
+    panel='<p class="section-head">Types and Divisions</p>'+
+      '<ul class="types-list">'+typeItems+'</ul>'+
+      renderSequenceBar(t.n)+
+      '<div class="source-citation"><div class="source-citation-label">Sources</div><div>'+tags+'</div></div>'+
+      renderFootnotes(t)+renderRobFlag(t);
+
+  } else if(studyTab==='practice'){
+    panel='<p class="section-head">Buddha\'s Instruction</p>'+
+      '<div style="background:rgba(200,160,48,0.06);border:1px solid var(--gold-dim);border-radius:var(--radius-sm);padding:14px 18px;margin-bottom:18px;text-align:center;">'+
+        '<p style="font-size:18px;color:var(--gold-light);font-style:italic;margin-bottom:6px">'+t.instruction+'</p>'+
+        '<p style="font-size:12px;color:var(--text-dim)">— '+t.mnemonicWord+' · Noble Truth '+t.n+' of 4</p>'+
+      '</div>'+
+      '<p class="section-head">In Daily Life</p>'+
+      '<p class="def-text">'+t.practice+'</p>'+
+      renderRobFlag(t);
+
+  } else {
+    panel='<p class="section-head">What This Truth Counters</p>'+
+      '<p class="def-text">'+t.antidote+'</p>'+
+      '<div class="antidote-block">'+
+        '<p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--green);margin-bottom:6px">Sources</p>'+
+        '<p style="font-size:14px;color:var(--text-dim);font-style:italic">'+t.teaching_sources.join(' · ')+'</p>'+
+      '</div>'+renderRobFlag(t);
+  }
+
+  return renderTruthTabs()+
+    '<div class="card">'+
+    '<div class="card-header">'+
+      '<div class="card-emoji">'+t.emoji+'</div>'+
+      '<div class="card-num">Noble Truth '+t.n+' of 4</div>'+
+      '<div class="card-name">'+t.name+'</div>'+
+      '<div class="card-pali">'+t.pali+'</div>'+
+      '<div class="card-tagline">'+t.tagline+'</div>'+
+    '</div>'+
+    tabBar+
+    '<div class="panel-content">'+panel+'</div></div>';
+}
+
+function renderMemory(){
+  var intro='<div class="memory-intro">'+
+    '<p class="memory-label">Buddha\'s Four Instructions</p>'+
+    '<p class="mnemonic-sentence">'+MNEMONIC+'</p>'+
+    '<p class="mnemonic-note">'+MNEMONIC_NOTE+'</p>'+
+    '</div>'+
+    '<div class="buddha-quote" style="margin-bottom:16px">'+
+      '<p>'+BUDDHA_INSTRUCTION+'</p>'+
+      '<cite>— Buddha Shakyamuni · '+BUDDHA_SOURCE+'</cite>'+
+    '</div>';
+
+  var rows='<div class="memory-grid">';
+  TRUTHS.forEach(function(t,i){
+    rows+='<div class="memory-row">'+
+      '<div class="mem-num">'+t.n+'</div>'+
+      '<div class="mem-body">'+
+        '<div class="mem-line1">'+
+          '<span class="mem-word">'+MNEMONIC_WORDS[i]+'</span>'+
+          '<span class="mem-arrow">→</span>'+
+          '<span class="mem-name">'+t.name+'</span>'+
+        '</div>'+
+        '<div class="mem-pali">'+t.pali+'</div>'+
+        '<div class="mem-instruction" style="margin-top:4px">'+t.instruction+'</div>'+
+        '<div class="mem-desc">'+t.mnemonicDesc+'</div>'+
+        '<div class="mem-tagline">'+t.tagline+'</div>'+
+      '</div>'+
+      '<div class="mem-emoji-wrap">'+t.emoji+'</div>'+
+      '</div>';
+  });
+  rows+='</div>';
+  return intro+rows+
+    '<p style="font-size:14px;color:var(--text-dim);text-align:center;margin-top:18px;font-style:italic">'+
+    '"Directly or indirectly, all Dharma practices are included within the practice of the four noble truths." — Geshe Kelsang Gyatso Rinpoche</p>';
+}
+
+function renderQuiz(){
+  if(quizDone){
+    var pct=Math.round((quizScore/TRUTHS.length)*100);
+    var medal=quizScore===4?'🏆':quizScore>=3?'🌟':quizScore>=2?'🌱':'☸️';
+    var msgs=[
+      'All four noble truths recognized! Geshe-la teaches: all Dharma practices are directly or indirectly included within the practice of the four noble truths.',
+      'Strong understanding. Study the types and sequence — each truth leads logically to the next.',
+      'Good start. Focus on Buddha\'s four instructions: Know · Abandon · Attain · Meditate.',
+      'Keep studying. Review the definition panel for each truth — the definitions are precise and important.'
+    ];
+    var mi=quizScore===4?0:quizScore>=3?1:quizScore>=2?2:3;
+    return '<div class="quiz-score"><div class="score-medal">'+medal+'</div>'+
+      '<div class="score-fraction">'+quizScore+' / '+TRUTHS.length+'</div>'+
+      '<div class="score-pct">'+pct+'% · All four noble truths covered</div>'+
+      '<div class="score-msg">'+msgs[mi]+'</div>'+
+      '<button class="restart-btn" onclick="initQuiz();render()">Try Again ↺</button></div>';
+  }
+  var q=quizPool[quizIdx];
+  var choices='';
+  shuffle(TRUTHS).forEach(function(t){
+    var cls='quiz-choice';
+    if(quizAnswered){if(t.id===q.id)cls+=' correct';else if(t.id===quizSelected)cls+=' wrong';}
+    choices+='<button class="'+cls+'"'+(quizAnswered?' disabled':'')+
+      ' onclick="handleAnswer(\''+t.id+'\')">'+
+      '<span style="font-size:22px">'+t.emoji+'</span>'+
+      '<span>'+t.name+'</span></button>';
+  });
+  var feedback='';
+  if(quizAnswered){
+    var isRight=quizSelected===q.id;
+    var wrongName='';
+    if(!isRight)TRUTHS.forEach(function(t){if(t.id===quizSelected)wrongName=t.name;});
+    feedback='<div class="quiz-feedback '+(isRight?'correct':'wrong')+'">'+
+      (isRight?' ✓ '+q.name+' — '+q.tagline:'✗ '+wrongName+' selected. The answer is '+q.name+' — '+q.tagline)+
+      '</div><button class="quiz-next-btn" onclick="nextQuestion()">'+
+      (quizIdx<TRUTHS.length-1?'Next Question →':'See Results')+'</button>';
+  }
+  return '<div class="quiz-meta">'+
+    '<span class="quiz-q-num">Question '+(quizIdx+1)+' of '+TRUTHS.length+'</span>'+
+    '<span class="quiz-score-display">Score: <span>'+quizScore+'</span></span></div>'+
+    '<div class="quiz-prompt">'+
+      '<p class="quiz-q-label">Which Noble Truth is described?</p>'+
+      '<p class="quiz-q-text">'+q.quizPrompt+'</p>'+
+    '</div>'+
+    '<div class="quiz-choices">'+choices+'</div>'+feedback;
+}
+
+function renderSources(){
+  var srcs=[
+    {book:'Joyful Path of Good Fortune',role:'Primary source — full treatment of all four noble truths',
+     desc:'Pages 326–332 contain the most systematic treatment of the four noble truths in the NKT library — definitions, types, and the logical sequence. Also p. 373 (nirvana) and pp. 11, 239–242 (three higher trainings, true paths). All page numbers confirmed from epub page markers. The extended meditation on true sufferings continues through pp. 333–372.'},
+    {book:'How to Solve Our Human Problems',role:'Practical teaching on all four — especially origins',
+     desc:'Contains Geshe-la\'s clearest practical explanation of Buddha\'s four instructions: "You should know sufferings, abandon origins, attain cessations, practice the path." Explains origins as "mainly our delusions of attachment, anger and self-grasping ignorance." Milarepa quote and future-lives teaching confirmed in epub. Print page numbers TBV†.'},
+    {book:'Introduction to Buddhism',role:'Clear accessible overview of all four noble truths',
+     desc:'Contains the concise four noble truths passage: samsaric rebirth is true suffering; delusions and actions are true origins; liberation is true cessation; paths leading to liberation are true paths. Also confirms: "all Dharma practices are included within the practice of the four noble truths." Epub confirmed; print pages TBV†.'},
+    {book:'Mirror of Dharma',role:'Four noble truths teaching with renunciation emphasis',
+     desc:'Contains a teaching on the four noble truths with emphasis on renunciation — the determination to liberate oneself from future suffering. Epub confirmed at §2803; print page TBV†.'},
+    {book:'Modern Buddhism (Vol. 1)',role:'Four noble truths — future lives emphasis',
+     desc:'Contains the teaching: "You should know sufferings" means knowing the sufferings of our countless future lives and developing renunciation. Epub confirmed; print page TBV†.'},
+    {book:'How to Transform Your Life',role:'Three higher trainings and path context',
+     desc:'Confirms the three higher trainings (moral discipline, concentration, wisdom) as the structure of the path to liberation, and their relationship to the four noble truths.'},
+  ];
+  var h='<div class="sources-intro">This tool draws exclusively from the published teachings of Venerable Geshe Kelsang Gyatso Rinpoche (Tharpa Publications). Page numbers confirmed from epub where available. Citations marked TBV† require verification against the print edition — flagged for Rob throughout.</div>';
+  srcs.forEach(function(s){
+    h+='<div class="source-card"><div class="source-book">'+s.book+'</div>'+
+      '<div class="source-role">'+s.role+'</div>'+
+      '<div class="source-desc">'+s.desc+'</div></div>';
+  });
+  return h;
+}
+
+function render(){
+  renderNav();
+  var h='';
+  if(mode==='study')  h=renderStudy();
+  if(mode==='memory') h=renderMemory();
+  if(mode==='quiz')   h=renderQuiz();
+  if(mode==='sources')h=renderSources();
+  document.getElementById('main').innerHTML=h;
+}
+
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',render);}else{render();}
+</script>
+</body>
+</html>
